@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kittina's independent portfolio in brand marketing, social media storytelling and creative brand development.">
+  <title>Kittina — Brand Marketing Portfolio</title>
+  <style>
+    :root {
+      --bg: #09090d;
+      --panel: rgba(24, 22, 32, .78);
+      --panel-strong: rgba(31, 28, 42, .94);
+      --line: rgba(210, 190, 151, .22);
+      --gold: #c9ad78;
+      --gold-light: #ead9b7;
+      --lavender: #c9b9e8;
+      --muted: #aaa5b3;
+      --text: #f3eff7;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(116, 87, 145, .22), transparent 34rem),
+        radial-gradient(ellipse at 88% 28%, rgba(151, 117, 65, .12), transparent 30rem),
+        linear-gradient(145deg, #09090d 0%, #111019 52%, #09090d 100%);
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9, 9, 13, .78);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); letter-spacing: .16em; font-size: 19px; color: var(--gold-light); white-space: nowrap; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; color: #c7c1ce; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .hero { min-height: 650px; display: grid; align-items: center; padding: 100px 0 90px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .24em; font-size: 11px; font-weight: 650; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { font-size: clamp(52px, 8vw, 94px); line-height: .98; letter-spacing: -.035em; max-width: 850px; margin: 22px 0; }
+    h1 span { color: var(--gold-light); font-style: italic; }
+    .hero-copy { max-width: 650px; color: #c2bdc9; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .button { display: inline-block; padding: 12px 20px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .13em; transition: .2s ease; }
+    .button.primary { color: #17130e; background: linear-gradient(120deg, #d9c39b, #a98d5d); border-color: transparent; }
+    .button:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .hero-note { margin-top: 72px; border-left: 1px solid var(--gold); padding-left: 18px; color: var(--muted); font-size: 12px; max-width: 460px; }
+    section { padding: 82px 0; border-top: 1px solid rgba(255,255,255,.07); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    h2 { font-size: clamp(34px, 5vw, 52px); margin: 8px 0 0; }
+    .section-intro { max-width: 490px; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(145deg, rgba(33, 29, 43, .83), rgba(15, 14, 21, .88));
+      border: 1px solid var(--line); border-radius: 8px; padding: 27px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+    }
+    .about-main { grid-column: span 7; }
+    .about-side { grid-column: span 5; }
+    .card h3 { color: var(--gold-light); font-size: 25px; margin: 0 0 12px; }
+    .card p { color: #c4bfca; margin: 0 0 12px; font-size: 14px; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { border: 1px solid rgba(201,185,232,.24); color: #d3c8e8; padding: 5px 10px; border-radius: 30px; font-size: 11px; letter-spacing: .04em; }
+    .project { grid-column: span 6; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project .number { color: var(--gold); font-size: 11px; letter-spacing: .2em; }
+    .project h3 { font-size: 30px; line-height: 1.15; margin: 20px 0 12px; }
+    .project-link { margin-top: 18px; color: var(--gold-light); font-size: 11px; text-transform: uppercase; letter-spacing: .15em; }
+    .feature { grid-column: span 12; display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; }
+    .feature-visual {
+      min-height: 300px; border-radius: 6px; border: 1px solid rgba(201,173,120,.32);
+      background:
+        radial-gradient(circle at 70% 28%, rgba(201,185,232,.24), transparent 28%),
+        radial-gradient(circle at 28% 78%, rgba(201,173,120,.18), transparent 35%),
+        linear-gradient(135deg, #211a2b, #100e15 65%, #251b21);
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px;
+    }
+    .feature-visual strong { font-family: var(--serif); font-size: clamp(34px, 5vw, 58px); font-weight: 400; color: var(--gold-light); line-height: 1.05; }
+    .feature-visual small { display: block; color: #d0c4dd; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; margin-top: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    .step { padding: 17px; border-top: 1px solid var(--gold); background: rgba(255,255,255,.025); }
+    .step b { display: block; color: var(--gold-light); font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 7px; }
+    .step span { color: var(--muted); font-size: 12px; }
+    .social-card { grid-column: span 4; }
+    .social-card .metric { color: var(--gold-light); font-family: var(--serif); font-size: 38px; }
+    .social-card p { color: var(--muted); font-size: 13px; }
+    .note { color: #918b99; font-size: 11px; margin-top: 18px; }
+    .contact { text-align: center; padding: 100px 0; }
+    .contact h2 { max-width: 700px; margin: 12px auto 18px; }
+    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+    footer { border-top: 1px solid rgba(255,255,255,.08); padding: 25px 0; color: #827c89; font-size: 11px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 12px; }
+      .navlinks { gap: 12px 16px; font-size: 10px; }
+      .hero { min-height: auto; padding: 90px 0 70px; }
+      .about-main, .about-side, .project, .social-card { grid-column: span 12; }
+      .feature { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .steps { grid-template-columns: 1fr; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">KITTINA</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Selected work</a>
+        <a href="#social">Social media</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Independent creative portfolio · 2026</div>
+        <h1>Stories build<br><span>connection.</span></h1>
+        <p class="hero-copy">I’m Kittina — an emerging creative marketer interested in the meeting point of brand identity, digital communities and storytelling. I love turning ideas into thoughtful content experiences that give people a reason to connect.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore my work</a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-note">A self-directed portfolio exploring brand marketing, social-first campaigns and creative development. Selected projects are independent concepts, not commissioned client work.</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / The person behind the ideas</div><h2>About me</h2></div>
+          <p class="section-intro">Curiosity, visual thinking and an interest in the communities that grow around the things people love.</p>
+        </div>
+        <div class="grid">
+          <div class="card about-main">
+            <h3>Creative thinking, community at heart.</h3>
+            <p>My interests sit across social media, gaming, entertainment, beauty and lifestyle. I enjoy observing what makes an audience stop, feel something and take part — then shaping that insight into a clear creative direction.</p>
+            <p>I’m developing my skills through independent projects and hands-on content creation. I value thoughtful storytelling, consistency, collaboration and learning through testing.</p>
+            <div class="taglist"><span class="tag">Brand storytelling</span><span class="tag">Social-first ideas</span><span class="tag">Creative direction</span><span class="tag">Community mindset</span><span class="tag">Visual identity</span></div>
+          </div>
+          <div class="card about-side">
+            <h3>What I bring</h3>
+            <p><strong>Audience perspective</strong><br>Experience creating content for a real social platform and learning from audience response.</p>
+            <p><strong>Visual sensitivity</strong><br>An eye for mood, consistency, layout and the details that make a brand recognisable.</p>
+            <p><strong>Curiosity</strong><br>A genuine interest in games, fandoms and the emotional connections people build with fictional worlds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / Selected work</div><h2>Ideas into experiences</h2></div>
+          <p class="section-intro">A selection of self-initiated concepts that demonstrate how I approach campaign thinking, content and brand development.</p>
+        </div>
+        <div class="grid">
+          <article class="card feature">
+            <div class="feature-visual"><div><strong>Beyond<br>the Journey</strong><small>Every journey leaves a story</small></div></div>
+            <div>
+              <div class="eyebrow">Campaign concept · Gaming community</div>
+              <h3>Genshin Impact: Beyond the Journey</h3>
+              <p>An independent social campaign concept built around player memories, personal stories and community participation. The idea explores how a game world can become meaningful through the moments players create within it.</p>
+              <p><strong>Focus:</strong> audience insight, campaign objective, TikTok storytelling, Instagram carousel, creator brief, rollout and measurement.</p>
+              <a class="project-link" href="Beyond_the_Journey_Genshin_Marketing_Portfolio.pptx">View campaign presentation ↗</a>
+              <p class="note">Unofficial fan-made concept. Not affiliated with, endorsed by or sponsored by HoYoverse or Genshin Impact.</p>
+            </div>
+          </article>
+          <article class="card project">
+            <div>
+              <div class="number">PROJECT 02 · BRAND DEVELOPMENT</div>
+              <h3>Elyndor</h3>
+              <p>An independent fantasy MMORPG brand concept exploring a modern premium identity rooted in an oriental-inspired fantasy world.</p>
+            </div>
+            <div><div class="taglist"><span class="tag">Brand direction</span><span class="tag">Visual identity</span><span class="tag">World-building</span></div><div class="project-link">Case study in development</div></div>
+          </article>
+          <article class="card project">
+            <div>
+              <div class="number">PROJECT 03 · CONTENT CREATION</div>
+              <h3>Short-form storytelling</h3>
+              <p>Self-managed TikTok content experiments across motorsport, lifestyle, beauty and everyday interests — exploring hooks, pacing and audience connection.</p>
+            </div>
+            <div><div class="taglist"><span class="tag">TikTok</span><span class="tag">Video concepts</span><span class="tag">Content planning</span></div><div class="project-link">Examples and metrics to be added</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / Social media</div><h2>Learning by creating</h2></div>
+          <p class="section-intro">Creating content has helped me think about the first seconds of a video, the value of a clear point of view and the role of consistency.</p>
+        </div>
+        <div class="grid">
+          <div class="card social-card"><div class="eyebrow">Platform</div><div class="metric">TikTok</div><p>Short-form video creation and independent account development.</p></div>
+          <div class="card social-card"><div class="eyebrow">Content interests</div><div class="metric">4+</div><p>Motorsport, lifestyle, beauty and everyday creative content.</p></div>
+          <div class="card social-card"><div class="eyebrow">Approach</div><div class="metric">Test</div><p>Experiment with hooks, formats and storytelling, then learn from audience response.</p></div>
+        </div>
+        <p class="note">Add your current follower count, engagement examples and direct TikTok profile link here only after checking that the figures are up to date.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">04 / How I think</div><h2>From insight to execution</h2></div>
+          <p class="section-intro">A simple framework I use when developing a creative idea.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>01 — Understand</b><span>Who is this for? What do they care about, and what feeling or need can the idea speak to?</span></div>
+          <div class="step"><b>02 — Shape</b><span>Find the central story, choose the right format and build a consistent creative direction.</span></div>
+          <div class="step"><b>03 — Learn</b><span>Define what success could look like, review the response and identify what to improve next.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">05 / Contact</div>
+        <h2>Let’s make something meaningful.</h2>
+        <p>I’m interested in creative marketing, social media, gaming communities and opportunities to keep learning and contributing.</p>
+        <a class="button primary" href="mailto:YOUR_EMAIL@example.com">Email me</a>
+        <p class="note">Replace the email address and add your public professional links before publishing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Kittina · Independent portfolio</span><span>Curiosity · Creativity · Connection</span></div>
+  </footer>
+</body>
+</html>
